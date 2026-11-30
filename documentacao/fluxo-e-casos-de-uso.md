@@ -10,68 +10,37 @@
 
 ### 1.1 Atores e fronteira do sistema
 
-O sistema atende um ator principal (Jogador) e interage com três componentes internos como atores secundários: o Sistema de Partida (`Partida`), o módulo de Navegação e Física Godot (`RegrasTerreno`, `MapaNavegacao` e `CharacterBody2D`) e o Armazenamento Local (`user://recorde.cfg` no computador ou navegador). A fronteira do sistema corresponde ao aplicativo BeaverKnight nas versões Web/HTML5 e desktop em Godot 4.7.
+O sistema (`Sistema_BeaverKnight`) atende um ator primário (`Jogador`) e interage com dois atores secundários na borda direita: o `Temporizador_de_Spawn` (`<<timer>>`, que dispara periodicamente a geração de inimigos na zona ativa) e o `Armazenamento_Local` (`<<system>>`, responsável pela persistência de `user://recorde.cfg` via sistema de arquivos local ou IndexedDB no navegador). A fronteira do sistema compreende o aplicativo BeaverKnight nas versões Web/HTML5 e desktop em Godot 4.7.
 
-### 1.2 Diagrama de casos de uso
+### 1.2 Diagrama de casos de uso (Astah UML 2.5)
 
-```mermaid
-flowchart LR
-    J["Jogador"]
-    P["Sistema de Partida"]
-    F["Física 2D e A* (Godot)"]
-    S["Armazenamento Local (recorde.cfg)"]
+![Diagrama de Caso de Uso — Sistema_BeaverKnight (UC01..UC19)](diagramas/01-diagrama-caso-de-uso.svg)
 
-    subgraph BK["BeaverKnight (Godot 4.7 / HTML5)"]
-        UC1(["UC01: Iniciar Novo Jogo"])
-        UC2(["UC02: Consultar Como Jogar"])
-        UC3(["UC03: Ler Tela de Missão"])
-        UC4(["UC04: Movimentar Personagem"])
-        UC5(["UC05: Atacar Inimigos"])
-        UC6(["UC06: Atravessar Caverna"])
-        UC7(["UC07: Enfrentar Boss de Petróleo"])
-        UC8(["UC08: Pausar ou Reiniciar Partida"])
-        UC9(["UC09: Atualizar HUD e Avisos"])
-        UC10(["UC10: Gerenciar Spawn e IA por Zonas"])
-        UC11(["UC11: Registrar Melhor Tempo"])
-    end
+> Para consultar os demais diagramas arquiteturais no padrão Astah UML 2.5 (Pacotes, Classes, Sequência BCE e Implantação), acesse [`diagramas-uml.md`](diagramas-uml.md).
 
-    J --> UC1
-    J --> UC2
-    J --> UC3
-    J --> UC4
-    J --> UC5
-    J --> UC6
-    J --> UC7
-    J --> UC8
+### 1.3 Tabela de casos de uso (`UC01` a `UC19`)
 
-    UC4 --- F
-    UC5 --- F
-    UC6 --- P
-    UC7 --- P
-    UC8 --- P
-    UC5 -.->|"atualiza contagem"| UC9
-    UC6 -.->|"valida etapa"| UC9
-    UC10 --- F
-    UC10 --- P
-    UC7 -.->|"vitória"| UC11
-    UC11 --- S
-```
-
-### 1.3 Tabela de casos de uso
-
-| Código | Ator principal | Caso de uso | Descrição | Atores secundários / Relações |
+| Código | Caso de uso (Astah UML) | Ator / Gatilho | Descrição | Relações (`<<include>>` / `<<extend>>`) |
 | :-: | :--- | :--- | :--- | :--- |
-| UC01 | Jogador | Iniciar Novo Jogo | Seleciona Iniciar Jogo no menu principal para abrir o resumo da missão e começar uma partida limpa | Sistema de Partida |
-| UC02 | Jogador | Consultar Como Jogar | Abre o painel `HelpPanel` no menu principal para visualizar etapas, controles e regra de derrota | Interface (`main_menu.gd`) |
-| UC03 | Jogador | Ler Tela de Missão | Visualiza objetivo, sequência das três áreas e teclas na cena `tela_historia.tscn` antes de entrar na cidade | Interface (`tela_historia.gd`) |
-| UC04 | Jogador | Movimentar Personagem | Move o Cavaleiro Castor em 8 direções pelas áreas caminháveis respeitando rios, petróleo, escada, pontes e objetos altos | Física 2D e `RegrasTerreno` |
-| UC05 | Jogador | Atacar Inimigos | Aciona o golpe de espada em cone frontal para causar dano e empurrar slimes ou o chefe final | Física 2D e Sistema de Partida |
-| UC06 | Jogador | Atravessar Caverna | Entra na caverna da praia (liberada após 6 slimes) ou no túnel da refinaria para alternar entre as duas regiões com transição em fade | Sistema de Partida (`PassagemCaverna`) |
-| UC07 | Jogador | Enfrentar Boss de Petróleo | Combate o chefe no pátio da fábrica desviando das pancadas em área e dos projéteis de cuspe até zerar sua vida | Sistema de Partida e Física 2D |
-| UC08 | Jogador | Pausar ou Reiniciar Partida | Pressiona `Esc` ou `P` durante a partida para congelar a cena e escolher Continuar, Reiniciar Partida ou Menu Principal | Sistema de Partida (`TelaPausa`) |
-| UC09 | Sistema de Partida | Atualizar HUD e Avisos | Atualiza barra de vida, contador de meta da etapa, avisos temporários de transição/fúria e barra do Boss | Interface (`HUD`) |
-| UC10 | Sistema de Partida | Gerenciar Spawn e IA por Zonas | Gera slimes fora da tela dentro da zona ativa (`ZonaPraia` ou `ZonaRefinaria`) e controla patrulha, rota A*, aviso e ataque | Física 2D e `MapaNavegacao` |
-| UC11 | Sistema de Partida | Registrar Melhor Tempo | Grava e compara o menor tempo de vitória localmente ao concluir o confronto contra o Boss | Armazenamento Local (`user://recorde.cfg`) |
+| `UC01` | `UC01_Iniciar_Partida` | `Jogador` | Seleciona Iniciar Jogo no menu principal para abrir o resumo da missão e iniciar uma partida limpa | `<<include>>` `UC02_Exibir_Resumo_da_Missao` |
+| `UC02` | `UC02_Exibir_Resumo_da_Missao` | `UC01` | Apresenta objetivo, sequência das três etapas e controles na cena `tela_historia.tscn` antes de carregar `town.tscn` | Incluído por `UC01_Iniciar_Partida` |
+| `UC03` | `UC03_Consultar_Como_Jogar` | `Jogador` | Abre o painel `HelpPanel` no menu principal para visualizar etapas, controles e regra de derrota | Associação direta com `Jogador` |
+| `UC04` | `UC04_Encerrar_Jogo` | `Jogador` | Fecha o aplicativo a partir do menu principal na versão Desktop (`get_tree().quit()`, oculto na Web) | Associação direta com `Jogador` |
+| `UC05` | `UC05_Movimentar_Cavaleiro_Castor` | `Jogador` | Move o protagonista em 8 direções pelas áreas caminháveis do mapa a `100 px/s` | `<<include>>` `UC06_Validar_Caminhabilidade_Terreno` |
+| `UC06` | `UC06_Validar_Caminhabilidade_Terreno` | `UC05` | Verifica em `RegrasTerreno` se o passo é permitido considerando rios, petróleo, escada, pontes e estruturas altas | Incluído por `UC05_Movimentar_Cavaleiro_Castor` |
+| `UC07` | `UC07_Atacar_com_Espada` | `Jogador` | Executa o golpe de espada em cone frontal (`28 px`) no quadro de impacto da animação `attack_armed` | Estendido por `UC08` e `UC09` |
+| `UC08` | `UC08_Aplicar_Dano_em_Inimigo` | Condicional (`UC07`) | Reduz a vida do slime ou do Boss atingido no cone frontal e contabiliza a baixa se a vida zerar | `<<extend>>` `UC07_Atacar_com_Espada` |
+| `UC09` | `UC09_Aplicar_Knockback_em_Inimigo` | Condicional (`UC07`) | Aplica recuo físico ao inimigo atingido pelo golpe de espada respeitando os limites de terreno | `<<extend>>` `UC07_Atacar_com_Espada` |
+| `UC10` | `UC10_Atravessar_Passagem_Caverna` | `Jogador` | Entra na `Area2D` da caverna da praia ou do túnel da refinaria para alternar entre as regiões com transição em fade | Estendido por `UC11_Exibir_Aviso_de_Bloqueio` |
+| `UC11` | `UC11_Exibir_Aviso_de_Bloqueio` | Condicional (`UC10`) | Exibe aviso na HUD informando que a caverna permanece fechada enquanto os 6 slimes da praia não forem derrotados | `<<extend>>` `UC10_Atravessar_Passagem_Caverna` |
+| `UC12` | `UC12_Enfrentar_Boss_de_Petroleo` | `Jogador` | Combate o chefe final no pátio da fábrica desviando das pancadas circulares e dos projéteis de cuspe de petróleo | Estendido por `UC13_Encerrar_Partida` |
+| `UC13` | `UC13_Encerrar_Partida` | Condicional (`UC12`) | Finaliza a partida por vitória (Boss derrotado) ou derrota (vida do jogador zerada), abrindo a `TelaFim` | `<<extend>>` `UC12`; `<<include>>` `UC14` |
+| `UC14` | `UC14_Atualizar_Melhor_Tempo` | `UC13` / `Armazenamento_Local` | Compara e grava o menor tempo de vitória em `user://recorde.cfg` ao concluir a partida com vitória | Incluído por `UC13`; ator `Armazenamento_Local` |
+| `UC15` | `UC15_Pausar_Jogo` | `Jogador` | Pressiona `Esc` ou `P` durante a partida para congelar a árvore de cena e exibir a `TelaPausa` | Estendido por `UC16` e `UC17` |
+| `UC16` | `UC16_Reiniciar_Partida` | Condicional (`UC15`) | Recarrega a cena principal (`reload_current_scene()`) a partir do menu de pausa para começar nova tentativa | `<<extend>>` `UC15_Pausar_Jogo` |
+| `UC17` | `UC17_Retornar_ao_Menu_Principal` | Condicional (`UC15`) | Desfaz a pausa e retorna para `Scene/main_menu.tscn` | `<<extend>>` `UC15_Pausar_Jogo` |
+| `UC18` | `UC18_Gerar_Inimigos_na_Zona_Ativa` | `Temporizador_de_Spawn` | Instancia slimes em pontos livres, conectados na grade A* e fora da câmera dentro da `ZonaSpawn` da etapa atual | `<<include>>` `UC19_Controle_de_Inimigos` |
+| `UC19` | `UC19_Controle_de_Inimigos` | `UC18` | Executa a máquina de estados dos inimigos (`PATRULHA`, `PERSEGUICAO`, `AVISO`, `RECUPERACAO`, `RETORNO`) e navegação A* | Incluído por `UC18_Gerar_Inimigos_na_Zona_Ativa` |
 
 ## 2. Fluxo entre telas e cenas
 
@@ -166,6 +135,8 @@ stateDiagram-v2
 
 ## 4. Interações do jogador e feedbacks
 
+### 4.1 Mapa de entradas e respostas do motor
+
 | Interação | Entrada | Ação no motor | Feedback visual e sonoro |
 | :--- | :--- | :--- | :--- |
 | Movimentação | Setas direcionais ou D-Pad | Move `CharacterBody2D` a `100 px/s` testando `RegrasTerreno` separadamente em X e Y para deslizar nas margens | Animação `walk_*` no `AnimationTree` e som de passo (`sfx_grass_2.wav`) sincronizado nos quadros de pisada |
@@ -173,3 +144,9 @@ stateDiagram-v2
 | Passagem pela caverna | Colisão com `Area2D` da caverna | Checa se `Partida.etapa >= 1`; se liberada, teleporta para a refinaria (ou volta à praia) | Fade preto de entrada e saída (`0,2 s`), aviso na HUD caso a praia ainda não esteja limpa |
 | Receber dano | Ataque do slime, pancada ou gota do boss | Reduz `current_health`, aplica recuo e ativa `0,7 s` de invencibilidade | Sprite pisca em transparência, câmera treme, barra de vida reduz e som `Som-Dano.mp3` toca |
 | Pausa | `Esc` ou `P` | Alterna `get_tree().paused` e visibilidade da `TelaPausa` | Painel escuro centralizado com botões Continuar, Reiniciar Partida e Menu Principal |
+
+### 4.2 Diagrama de sequência do combate — Padrão Boundary-Control-Entity (BCE)
+
+O diagrama de sequência adota o padrão **Boundary-Control-Entity (BCE)** no formato Astah UML 2.5: o `Jogador` interage apenas com `:GameplayBoundary` (`<<boundary>>`), que delega ao `:PlayerController` (`<<control>>`). Este altera as entidades `castor : Player` e `slime : Inimigo` (`<<entity>>`) e aciona `ctrlPartida : Partida` (`<<control>>`), responsável por comandar a fronteira `hud : HUD` (`<<boundary>>`) e instanciar `:Boss` (`<<entity>>`).
+
+![Diagrama de Sequência — Padrão Boundary-Control-Entity (BCE)](diagramas/04-diagrama-sequencia-bce.svg)

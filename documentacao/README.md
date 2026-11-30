@@ -14,8 +14,9 @@ O projeto pode ser acessado pelos links abaixo:
 | :--- | :--- | :--- |
 | [Documento de Visão](visao.md) | Propósito pedagógico, alinhamento às ODS (7, 12 e 15), público, equipe, premissas técnicas e impacto esperado | [visao-beaverknight.pdf](../docs/assets/documents/visao-beaverknight.pdf) |
 | [Game Design Document (GDD)](gdd.md) | Narrativa, personagens, inimigos, Boss de Petróleo, progressão em etapas, combate, controles, HUD e áudio | [gdd-beaverknight.pdf](../docs/assets/documents/gdd-beaverknight.pdf) |
-| [Fluxo do Jogo e Casos de Uso](fluxo-e-casos-de-uso.md) | Atores, diagrama e tabela de casos de uso, navegação entre cenas, máquinas de estado e interações | [fluxo-e-casos-de-uso-beaverknight.pdf](../docs/assets/documents/fluxo-e-casos-de-uso-beaverknight.pdf) |
-| [Relatório de Desenvolvimento](relatorio-desenvolvimento.md) | Evolução técnica, arquitetura em GDScript, soluções de colisão/IA/áudio/Web, testes headless e entregáveis | [relatorio-desenvolvimento-beaverknight.pdf](../docs/assets/documents/relatorio-desenvolvimento-beaverknight.pdf) |
+| [Fluxo do Jogo e Casos de Uso](fluxo-e-casos-de-uso.md) | Atores, diagrama Astah UML e tabela dos 19 casos de uso (`UC01..UC19`), navegação entre cenas, máquinas de estado e sequência BCE | [fluxo-e-casos-de-uso-beaverknight.pdf](../docs/assets/documents/fluxo-e-casos-de-uso-beaverknight.pdf) |
+| [Diagramas Astah UML 2.5](diagramas-uml.md) | 5 diagramas arquiteturais em padrão Astah UML 2.5: Caso de Uso, Pacotes, Classes (roteamento ortogonal limpo), Sequência (BCE) e Implantação | — |
+| [Relatório de Desenvolvimento](relatorio-desenvolvimento.md) | Evolução técnica, arquitetura em GDScript (pacotes, classes e implantação), soluções de colisão/IA/áudio/Web e testes headless | [relatorio-desenvolvimento-beaverknight.pdf](../docs/assets/documents/relatorio-desenvolvimento-beaverknight.pdf) |
 
 ## Ficha técnica resumida
 

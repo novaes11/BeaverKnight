@@ -1,0 +1,439 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="uml-svg" width="1465" height="920" viewBox="0 0 1465 920">
+  <style>
+    .uml-svg text {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      fill: #0f172a;
+    }
+    .uml-svg .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .uml-svg .muted {
+      fill: #475569;
+    }
+    .uml-svg .static-member {
+      text-decoration: underline;
+    }
+    .uml-box {
+      fill: #ffffff;
+      stroke: #0f172a;
+      stroke-width: 1.5;
+    }
+    .uml-header-tint {
+      fill: #f1f5f9;
+    }
+    .uml-pkg-body {
+      fill: #f8fafc;
+      stroke: #0f172a;
+      stroke-width: 1.5;
+    }
+    .uml-pkg-inner {
+      fill: #ffffff;
+      stroke: #0f172a;
+      stroke-width: 1.4;
+    }
+    .uml-line {
+      stroke: #0f172a;
+      stroke-width: 1.4;
+      fill: none;
+    }
+    .uml-dashed {
+      stroke: #0f172a;
+      stroke-width: 1.4;
+      stroke-dasharray: 6 4;
+      fill: none;
+    }
+    .uml-primary-line {
+      stroke: #0284c7;
+      stroke-width: 1.6;
+      fill: none;
+    }
+    .uml-primary-dashed {
+      stroke: #0284c7;
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+      fill: none;
+    }
+    .uml-label-bg {
+      fill: #ffffff;
+      opacity: 0.92;
+    }
+  </style>
+  <rect width="1465" height="920" fill="#ffffff"/>
+              <defs>
+                <marker id="cls-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                </marker>
+                <marker id="cls-open-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0284c7" stroke-width="1.5"/>
+                </marker>
+                <marker id="cls-comp" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto">
+                  <polygon points="1,5 8,1 15,5 8,9" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+                </marker>
+                <marker id="cls-aggr" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto">
+                  <polygon points="1,5 8,1 15,5 8,9" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+                </marker>
+              </defs>
+
+              <!-- ==================== CAMADA 1: TODAS AS LINHAS NOS CORREDORES LIVRES ==================== -->
+
+              <!-- 1. Composições saindo da base de Town (x=420..710, y=120) pelo Barramento H1 (y=152) -->
+              <!-- Town ◆ - PassagemCaverna (x=40..310, y=30..120) pela esquerda limpa -->
+              <path d="M 420 75 L 312 75" class="uml-line" marker-start="url(#cls-comp)"/>
+              <text x="324" y="68" font-size="12">2</text>
+
+              <!-- Town ◆ - Player (topo x=175, y=205) via y=152 -->
+              <path d="M 485 120 L 485 152 L 175 152 L 175 203" class="uml-line" marker-start="url(#cls-comp)"/>
+              <text x="184" y="196" font-size="12">1</text>
+
+              <!-- Town ◆ - MapaNavegacao (via margem esquerda externa x=18 até y=805) -->
+              <path d="M 455 120 L 455 138 L 18 138 L 18 805 L 38 805" class="uml-line" marker-start="url(#cls-comp)"/>
+              <text x="24" y="797" font-size="12">1</text>
+
+              <!-- Town ◆ - Partida (direto vertical x=565, y=120 -> 205) -->
+              <line x1="565" y1="120" x2="565" y2="203" class="uml-line" marker-start="url(#cls-comp)"/>
+              <text x="574" y="196" font-size="12">1</text>
+
+              <!-- Town ◆ - EnemySpawn (pelo Corredor A x=388 até y=545) -->
+              <path d="M 520 120 L 520 168 L 388 168 L 388 545 L 418 545" class="uml-line" marker-start="url(#cls-comp)"/>
+              <text x="402" y="538" font-size="12">1</text>
+
+              <!-- Town ◆ - HUD (topo x=965, y=205) via y=152 -->
+              <path d="M 640 120 L 640 152 L 965 152 L 965 203" class="uml-line" marker-start="url(#cls-comp)"/>
+              <text x="974" y="196" font-size="12">1</text>
+
+              <!-- Town ◆ - TelaPausa (pelo Corredor B x=792 até y=385) -->
+              <path d="M 610 120 L 610 168 L 792 168 L 792 385 L 823 385" class="uml-line" marker-start="url(#cls-comp)"/>
+              <text x="807" y="378" font-size="12">1</text>
+
+              <!-- 2. Coluna 1 (Terreno): Player -> RegrasTerreno e MapaNavegacao -> RegrasTerreno -->
+              <line x1="175" y1="415" x2="175" y2="493" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="184" y="460" font-size="12">1 (valida passo)</text>
+
+              <line x1="175" y1="725" x2="175" y2="637" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="184" y="688" font-size="12">1 (valida célula)</text>
+
+              <!-- 3. Relações entre Player e Partida (Corredor A horizontal limpo y=275) -->
+              <line x1="420" y1="275" x2="312" y2="275" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="366" y="267" text-anchor="middle" font-size="12">1 (cura)</text>
+
+              <!-- 4. Relações de HUD, TelaPausa e TelaFim com Partida e Player (Corredor B limpo) -->
+              <!-- HUD -> Partida (direto horizontal y=250) -->
+              <line x1="825" y1="250" x2="712" y2="250" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="768" y="242" text-anchor="middle" font-size="12">assina sinais</text>
+
+              <!-- HUD -> Player (sobe até y=184 no Barramento H1, cruza sem tocar em ninguém até x=265) -->
+              <path d="M 865 205 L 865 184 L 265 184 L 265 203" class="uml-primary-line" marker-end="url(#cls-open-primary)"/>
+              <text x="355" y="179" font-size="12">assina vida_mudou</text>
+
+              <!-- TelaPausa/TelaFim -> Partida (via Corredor B x=765 -> y=340 -> x=712) -->
+              <path d="M 825 405 L 765 405 L 765 340 L 712 340" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="742" y="333" font-size="12">1</text>
+
+              <!-- Partida ..> TelaFim <<instantiate>> (via Corredor B y=370 -> x=778 -> y=425 -> x=823) -->
+              <path d="M 710 370 L 778 370 L 778 425 L 823 425" class="uml-dashed" marker-end="url(#cls-open)"/>
+
+              <!-- 5. HUD & Telas ..> EstiloUI (direto horizontal pelo Corredor C x=1105..1175) -->
+              <path d="M 1105 245 L 1142 245 L 1142 95 L 1173 95" class="uml-dashed" marker-end="url(#cls-open)"/>
+              <path d="M 1105 395 L 1142 395 L 1142 95" class="uml-dashed"/>
+              <text x="1140" y="75" text-anchor="middle" font-size="12">&lt;&lt;use&gt;&gt;</text>
+
+              <!-- 6. Partida -> Etapa (via Corredor C limpo sem tocar em HUD: sai pelo Barramento H2 y=462 -> x=1156 -> y=260 -> x=1173) -->
+              <path d="M 680 415 L 680 462 L 1156 462 L 1156 260 L 1173 260" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="920" y="456" text-anchor="middle" font-size="12">etapa : Etapa (1)</text>
+
+              <!-- 7. Partida ..> BossPetroleo <<instantiate>> e BossPetroleo -> Partida (Barramento H2 limpo) -->
+              <path d="M 645 415 L 645 478 L 915 478 L 915 493" class="uml-primary-dashed" marker-end="url(#cls-open-primary)"/>
+              <text x="780" y="473" text-anchor="middle" font-size="12">&lt;&lt;instantiate&gt;&gt;</text>
+
+              <path d="M 855 495 L 855 442 L 745 442 L 745 395 L 712 395" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="802" y="436" text-anchor="middle" font-size="12">notifica vitória</text>
+
+              <!-- 8. EnemySpawn, ZonaSpawn, Inimigo e MapaNavegacao -->
+              <!-- Partida <- EnemySpawn (vertical limpo x=565, y=495 -> 417) -->
+              <line x1="565" y1="495" x2="565" y2="417" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="605" y="458" font-size="12">checa etapa</text>
+
+              <!-- EnemySpawn -> MapaNavegacao (pelo Corredor A x=352 até y=765 -> x=312) -->
+              <path d="M 420 595 L 352 595 L 352 765 L 312 765" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="382" y="588" font-size="12">consulta</text>
+
+              <!-- ZonaSpawn ◇ - Inimigo (vertical limpo x=565, y=645 -> 723) -->
+              <line x1="565" y1="645" x2="565" y2="723" class="uml-line" marker-start="url(#cls-aggr)"/>
+              <text x="612" y="690" font-size="12">0..5 vivos</text>
+
+              <!-- EnemySpawn ..> Inimigo <<instantiate>> (paralelo limpo x=505, y=645 -> 723) -->
+              <line x1="505" y1="645" x2="505" y2="723" class="uml-dashed" marker-end="url(#cls-open)"/>
+              <text x="458" y="690" font-size="12">&lt;&lt;instantiate&gt;&gt;</text>
+
+              <!-- Inimigo -> MapaNavegacao (horizontal direto y=815: x=420 -> 312) -->
+              <line x1="420" y1="815" x2="312" y2="815" class="uml-line" marker-end="url(#cls-open)"/>
+              <text x="366" y="807" text-anchor="middle" font-size="12">rota A*</text>
+
+              <!-- Inimigo ◆ - BarraVida (pelo Corredor B até Coluna 4: sai em x=710, y=855 -> x=1305 -> y=637) -->
+              <path d="M 710 855 L 775 855 L 775 685 L 1305 685 L 1305 637" class="uml-line" marker-start="url(#cls-comp)"/>
+              <text x="742" y="847" font-size="12">1</text>
+
+              <!-- Inimigo -> Player (pelo Corredor A x=332 subindo limpo até x=312, y=365) -->
+              <path d="M 420 745 L 332 745 L 332 365 L 312 365" class="uml-primary-line" marker-end="url(#cls-open-primary)"/>
+              <text x="368" y="738" font-size="12">persegue</text>
+
+              <!-- BossPetroleo ..> ProjetilPetroleo (vertical limpo x=965, y=655 -> 723) -->
+              <line x1="965" y1="655" x2="965" y2="723" class="uml-dashed" marker-end="url(#cls-open)"/>
+              <text x="1032" y="695" text-anchor="middle" font-size="12">&lt;&lt;instantiate&gt;&gt; 3..5</text>
+
+              <!-- ProjetilPetroleo & BossPetroleo -> Player (rodapé limpo y=902 contornando por fora até x=95 -> sobe até base/lateral de Player sem cruzar ninguém? Não: vai pela margem esquerda x=8!) -->
+              <path d="M 965 845 L 965 902 L 8 902 L 8 310 L 38 310" class="uml-line" marker-end="url(#cls-open)"/>
+              <path d="M 825 620 L 795 620 L 795 902" class="uml-line"/>
+              <text x="500" y="896" text-anchor="middle" font-size="12">causam dano / colidem com Player (1)</text>
+
+              <!-- BossPetroleo -> EstadoBoss e Inimigo -> EstadoInimigo (direto para Coluna 4) -->
+              <line x1="1105" y1="540" x2="1173" y2="420" class="uml-line" marker-end="url(#cls-open)"/>
+              <path d="M 710 785 L 755 785 L 755 705 L 1155 705 L 1155 395 L 1173 395" class="uml-dashed" marker-end="url(#cls-open)"/>
+
+              <!-- ==================== CAMADA 2: CAIXAS DE CLASSES (NENHUMA LINHA PASSA POR CIMA) ==================== -->
+
+              <!-- LINHA 1 -->
+              <!-- PassagemCaverna (x=40..310, y=30..120) -->
+              <g transform="translate(40, 30)">
+                <rect width="270" height="90" class="uml-box"/>
+                <rect width="270" height="24" class="uml-header-tint"/>
+                <line x1="0" y1="24" x2="270" y2="24" class="uml-line"/>
+                <line x1="0" y1="56" x2="270" y2="56" class="uml-line"/>
+                <text x="135" y="17" text-anchor="middle" font-size="13" font-weight="700">PassagemCaverna : Area2D</text>
+                <text x="8" y="45" font-size="12" class="mono">+ destino: NodePath / + requer_etapa</text>
+                <text x="8" y="76" font-size="12" class="mono">- _atravessar(jogador, chegada): void</text>
+              </g>
+
+              <!-- Town (x=420..710, y=30..120) -->
+              <g transform="translate(420, 30)">
+                <rect width="290" height="90" class="uml-box"/>
+                <rect width="290" height="24" class="uml-header-tint"/>
+                <line x1="0" y1="24" x2="290" y2="24" class="uml-line"/>
+                <line x1="0" y1="56" x2="290" y2="56" class="uml-line"/>
+                <text x="145" y="17" text-anchor="middle" font-size="13" font-weight="700">Town : Node2D</text>
+                <text x="8" y="45" font-size="12" class="mono">+ musica_combate: AudioStream</text>
+                <text x="8" y="76" font-size="12" class="mono"># _ready(): void</text>
+              </g>
+
+              <!-- AudioManager (x=825..1105, y=22..132) -->
+              <g transform="translate(825, 22)">
+                <rect width="280" height="110" class="uml-box"/>
+                <rect width="280" height="34" class="uml-header-tint"/>
+                <line x1="0" y1="34" x2="280" y2="34" class="uml-line"/>
+                <line x1="0" y1="68" x2="280" y2="68" class="uml-line"/>
+                <text x="140" y="14" text-anchor="middle" font-size="12" class="muted">&lt;&lt;autoload&gt;&gt;</text>
+                <text x="140" y="29" text-anchor="middle" font-size="13" font-weight="700">AudioManager : Node</text>
+                <text x="8" y="55" font-size="12" class="mono">+ sfx_players[8] / + sfx_2d_players[8]</text>
+                <text x="8" y="86" font-size="12" class="mono">+ play_sfx() / + play_sfx_2d()</text>
+                <text x="8" y="103" font-size="12" class="mono">+ play_music() / + stop_music()</text>
+              </g>
+
+              <!-- EstiloUI (x=1175..1435, y=30..145) -->
+              <g transform="translate(1175, 30)">
+                <rect width="260" height="115" class="uml-box"/>
+                <rect width="260" height="34" class="uml-header-tint"/>
+                <line x1="0" y1="34" x2="260" y2="34" class="uml-line"/>
+                <line x1="0" y1="58" x2="260" y2="58" class="uml-line"/>
+                <text x="130" y="14" text-anchor="middle" font-size="12" class="muted">&lt;&lt;utility&gt;&gt;</text>
+                <text x="130" y="29" text-anchor="middle" font-size="13" font-weight="700">EstiloUI : RefCounted</text>
+                <text x="8" y="51" font-size="12" class="mono static-member">+ FONTE: FontFile</text>
+                <text x="8" y="76" font-size="12" class="mono static-member">+ rotulo_hud() / + botao()</text>
+                <text x="8" y="94" font-size="12" class="mono static-member">+ painel() / + barra()</text>
+                <text x="8" y="110" font-size="12" class="mono static-member">+ formatar_tempo()</text>
+              </g>
+
+              <!-- LINHA 2 -->
+              <!-- Player (x=40..310, y=205..415) -->
+              <g transform="translate(40, 205)">
+                <rect width="270" height="210" class="uml-box"/>
+                <rect width="270" height="26" class="uml-header-tint"/>
+                <line x1="0" y1="26" x2="270" y2="26" class="uml-line"/>
+                <line x1="0" y1="114" x2="270" y2="114" class="uml-line"/>
+                <text x="135" y="18" text-anchor="middle" font-size="13" font-weight="700">Player : CharacterBody2D</text>
+                <text x="8" y="44" font-size="12" class="mono">+ max_health: int = 100</text>
+                <text x="8" y="61" font-size="12" class="mono">+ current_health: int</text>
+                <text x="8" y="78" font-size="12" class="mono">+ attack_damage: int = 25</text>
+                <text x="8" y="95" font-size="12" class="mono">+ walk_speed: float = 100.0</text>
+                <text x="8" y="109" font-size="12" class="mono">+ travado / + morto: bool</text>
+                <text x="8" y="132" font-size="12" class="mono">&lt;&lt;signal&gt;&gt; + vida_mudou()</text>
+                <text x="8" y="150" font-size="12" class="mono">+ attack_enemy() / + aplicar_golpe()</text>
+                <text x="8" y="168" font-size="12" class="mono">+ take_damage(amount, orig)</text>
+                <text x="8" y="186" font-size="12" class="mono">+ curar_total() / + curar(qtd)</text>
+                <text x="8" y="203" font-size="12" class="mono">+ die() / + respawn()</text>
+              </g>
+
+              <!-- Partida (x=420..710, y=205..415) -->
+              <g transform="translate(420, 205)">
+                <rect width="290" height="210" class="uml-box"/>
+                <rect width="290" height="26" class="uml-header-tint"/>
+                <line x1="0" y1="26" x2="290" y2="26" class="uml-line"/>
+                <line x1="0" y1="112" x2="290" y2="112" class="uml-line"/>
+                <text x="145" y="18" text-anchor="middle" font-size="13" font-weight="700">Partida : Node</text>
+                <text x="8" y="44" font-size="12" class="mono">+ etapa: Etapa = PRAIA</text>
+                <text x="8" y="61" font-size="12" class="mono">+ meta_praia: 6 / + meta_ref: 16</text>
+                <text x="8" y="78" font-size="12" class="mono">+ derrotados_etapa: int</text>
+                <text x="8" y="95" font-size="12" class="mono">+ total_derrotados / + tempo</text>
+                <text x="8" y="130" font-size="12" class="mono">&lt;&lt;signal&gt;&gt; + objetivo_mudou</text>
+                <text x="8" y="148" font-size="12" class="mono">&lt;&lt;signal&gt;&gt; + aviso / + vida_boss</text>
+                <text x="8" y="166" font-size="12" class="mono">+ registrar_derrota(): void</text>
+                <text x="8" y="184" font-size="12" class="mono">+ boss_derrotado() / + jogador_morreu()</text>
+                <text x="8" y="202" font-size="12" class="mono">- _avancar() / - _atualizar_recorde()</text>
+              </g>
+
+              <!-- HUD (x=825..1105, y=205..335) -->
+              <g transform="translate(825, 205)">
+                <rect width="280" height="130" class="uml-box"/>
+                <rect width="280" height="25" class="uml-header-tint"/>
+                <line x1="0" y1="25" x2="280" y2="25" class="uml-line"/>
+                <line x1="0" y1="64" x2="280" y2="64" class="uml-line"/>
+                <text x="140" y="17" text-anchor="middle" font-size="13" font-weight="700">HUD : CanvasLayer</text>
+                <text x="8" y="42" font-size="12" class="mono">- _barra_vida / - _barra_boss</text>
+                <text x="8" y="58" font-size="12" class="mono">- _objetivo / - _aviso: Label</text>
+                <text x="8" y="82" font-size="12" class="mono">- _on_vida_mudou(atual, max)</text>
+                <text x="8" y="100" font-size="12" class="mono">- _on_objetivo_mudou() / - _on_aviso()</text>
+                <text x="8" y="118" font-size="12" class="mono">- _on_vida_boss_mudou()</text>
+              </g>
+
+              <!-- TelaPausa & TelaFim (x=825..1105, y=355..432) -->
+              <g transform="translate(825, 355)">
+                <rect width="280" height="78" class="uml-box"/>
+                <rect width="280" height="23" class="uml-header-tint"/>
+                <line x1="0" y1="23" x2="280" y2="23" class="uml-line"/>
+                <line x1="0" y1="45" x2="280" y2="45" class="uml-line"/>
+                <text x="140" y="16" text-anchor="middle" font-size="12" font-weight="700">TelaPausa &amp; TelaFim : CanvasLayer</text>
+                <text x="8" y="39" font-size="12" class="mono">+ aberta: bool / - _partida: Partida</text>
+                <text x="8" y="61" font-size="12" class="mono">+ alternar() / + mostrar(venceu, ...)</text>
+              </g>
+
+              <!-- Enum Etapa (x=1175..1435, y=205..315) -->
+              <g transform="translate(1175, 205)">
+                <rect width="260" height="110" class="uml-box"/>
+                <rect width="260" height="34" class="uml-header-tint"/>
+                <line x1="0" y1="34" x2="260" y2="34" class="uml-line"/>
+                <text x="130" y="14" text-anchor="middle" font-size="12" class="muted">&lt;&lt;enumeration&gt;&gt;</text>
+                <text x="130" y="29" text-anchor="middle" font-size="13" font-weight="700">Etapa</text>
+                <text x="12" y="54" font-size="12" class="mono">PRAIA, REFINARIA,</text>
+                <text x="12" y="74" font-size="12" class="mono">BOSS, FIM</text>
+              </g>
+
+              <!-- Enums EstadoInimigo & EstadoBoss (x=1175..1435, y=345..475) -->
+              <g transform="translate(1175, 345)">
+                <rect width="260" height="130" class="uml-box"/>
+                <rect width="260" height="34" class="uml-header-tint"/>
+                <line x1="0" y1="34" x2="260" y2="34" class="uml-line"/>
+                <text x="130" y="14" text-anchor="middle" font-size="12" class="muted">&lt;&lt;enumeration&gt;&gt;</text>
+                <text x="130" y="29" text-anchor="middle" font-size="12" font-weight="700">EstadoInimigo / EstadoBoss</text>
+                <text x="10" y="54" font-size="12" class="mono">Slime: PATRULHA, PERSEGUICAO,</text>
+                <text x="10" y="72" font-size="12" class="mono">AVISO, RECUPERACAO, RETORNO</text>
+                <text x="10" y="96" font-size="12" class="mono">Boss: SURGINDO, ESPERANDO,</text>
+                <text x="10" y="114" font-size="12" class="mono">ANDANDO, PANCADA, CUSPE...</text>
+              </g>
+
+              <!-- LINHA 3 -->
+              <!-- RegrasTerreno (x=40..310, y=495..635) -->
+              <g transform="translate(40, 495)">
+                <rect width="270" height="140" class="uml-box"/>
+                <rect width="270" height="26" class="uml-header-tint"/>
+                <line x1="0" y1="26" x2="270" y2="26" class="uml-line"/>
+                <line x1="0" y1="80" x2="270" y2="80" class="uml-line"/>
+                <text x="135" y="18" text-anchor="middle" font-size="13" font-weight="700">RegrasTerreno : RefCounted</text>
+                <text x="8" y="45" font-size="12" class="mono">+ terreno: TileMapLayer</text>
+                <text x="8" y="65" font-size="12" class="mono">+ caminho / + obstaculos</text>
+                <text x="8" y="100" font-size="12" class="mono static-member">+ de_cena(raiz): RegrasTerreno</text>
+                <text x="8" y="120" font-size="12" class="mono">+ bloqueado(pos: Vector2): bool</text>
+              </g>
+
+              <!-- EnemySpawn & ZonaSpawn (x=420..710, y=495..645) -->
+              <g transform="translate(420, 495)">
+                <rect width="290" height="150" class="uml-box"/>
+                <rect width="290" height="26" class="uml-header-tint"/>
+                <line x1="0" y1="26" x2="290" y2="26" class="uml-line"/>
+                <line x1="0" y1="88" x2="290" y2="88" class="uml-line"/>
+                <text x="145" y="18" text-anchor="middle" font-size="13" font-weight="700">EnemySpawn ◆ 2 ZonaSpawn</text>
+                <text x="8" y="45" font-size="12" class="mono">+ enemy_scene: PackedScene</text>
+                <text x="8" y="63" font-size="12" class="mono">+ area: Rect2 / + etapa: int</text>
+                <text x="8" y="80" font-size="12" class="mono">+ total_inimigos / + max_inimigos</text>
+                <text x="8" y="108" font-size="12" class="mono">+ pode_nascer(): bool</text>
+                <text x="8" y="126" font-size="12" class="mono">+ registrar(inimigo): void</text>
+                <text x="8" y="142" font-size="12" class="mono">- _tentar_nascer(zona): void</text>
+              </g>
+
+              <!-- BossPetroleo (x=825..1105, y=495..655) -->
+              <g transform="translate(825, 495)">
+                <rect width="280" height="160" class="uml-box"/>
+                <rect width="280" height="26" class="uml-header-tint"/>
+                <line x1="0" y1="26" x2="280" y2="26" class="uml-line"/>
+                <line x1="0" y1="92" x2="280" y2="92" class="uml-line"/>
+                <text x="140" y="18" text-anchor="middle" font-size="13" font-weight="700">BossPetroleo : CharacterBody2D</text>
+                <text x="8" y="45" font-size="12" class="mono">+ max_health: int = 1050</text>
+                <text x="8" y="63" font-size="12" class="mono">+ dano_pancada: 27 / + cuspe: 7</text>
+                <text x="8" y="81" font-size="12" class="mono">+ estado: EstadoBoss / + em_furia</text>
+                <text x="8" y="112" font-size="12" class="mono">+ ponto_mais_proximo(orig)</text>
+                <text x="8" y="130" font-size="12" class="mono">+ take_damage(amount): void</text>
+                <text x="8" y="148" font-size="12" class="mono">- _cuspir() / - _entrar_em_furia()</text>
+              </g>
+
+              <!-- BarraVida (x=1175..1435, y=525..635) -->
+              <g transform="translate(1175, 525)">
+                <rect width="260" height="110" class="uml-box"/>
+                <rect width="260" height="25" class="uml-header-tint"/>
+                <line x1="0" y1="25" x2="260" y2="25" class="uml-line"/>
+                <line x1="0" y1="64" x2="260" y2="64" class="uml-line"/>
+                <text x="130" y="17" text-anchor="middle" font-size="13" font-weight="700">BarraVida : Node2D</text>
+                <text x="8" y="47" font-size="12" class="mono">- _proporcao: float = 1.0</text>
+                <text x="8" y="88" font-size="12" class="mono">+ definir(atual, maximo): void</text>
+              </g>
+
+              <!-- LINHA 4 -->
+              <!-- MapaNavegacao (x=40..310, y=725..875) -->
+              <g transform="translate(40, 725)">
+                <rect width="270" height="150" class="uml-box"/>
+                <rect width="270" height="26" class="uml-header-tint"/>
+                <line x1="0" y1="26" x2="270" y2="26" class="uml-line"/>
+                <line x1="0" y1="80" x2="270" y2="80" class="uml-line"/>
+                <text x="135" y="18" text-anchor="middle" font-size="13" font-weight="700">MapaNavegacao : Node2D</text>
+                <text x="8" y="45" font-size="12" class="mono">+ tamanho_celula: int = 8</text>
+                <text x="8" y="65" font-size="12" class="mono">- _astar: AStarGrid2D / + pronto</text>
+                <text x="8" y="100" font-size="12" class="mono">+ caminho(de, para): Array</text>
+                <text x="8" y="120" font-size="12" class="mono">+ conectados(a, b): bool</text>
+                <text x="8" y="138" font-size="12" class="mono">+ ponto_livre(pos): bool</text>
+              </g>
+
+              <!-- Inimigo (x=420..710, y=725..875) -->
+              <g transform="translate(420, 725)">
+                <rect width="290" height="150" class="uml-box"/>
+                <rect width="290" height="26" class="uml-header-tint"/>
+                <line x1="0" y1="26" x2="290" y2="26" class="uml-line"/>
+                <line x1="0" y1="84" x2="290" y2="84" class="uml-line"/>
+                <text x="145" y="18" text-anchor="middle" font-size="13" font-weight="700">Inimigo : CharacterBody2D</text>
+                <text x="8" y="45" font-size="12" class="mono">+ max_health: 50 / + speed: 62</text>
+                <text x="8" y="65" font-size="12" class="mono">+ estado: EstadoInimigo</text>
+                <text x="8" y="104" font-size="12" class="mono">+ configurar(orig, zona, cacar)</text>
+                <text x="8" y="122" font-size="12" class="mono">+ apply_knockback() / + take_damage()</text>
+                <text x="8" y="140" font-size="12" class="mono">+ die(): void</text>
+              </g>
+
+              <!-- ProjetilPetroleo (x=825..1105, y=725..845) -->
+              <g transform="translate(825, 725)">
+                <rect width="280" height="120" class="uml-box"/>
+                <rect width="280" height="25" class="uml-header-tint"/>
+                <line x1="0" y1="25" x2="280" y2="25" class="uml-line"/>
+                <line x1="0" y1="70" x2="280" y2="70" class="uml-line"/>
+                <text x="140" y="17" text-anchor="middle" font-size="13" font-weight="700">ProjetilPetroleo : Node2D</text>
+                <text x="8" y="45" font-size="12" class="mono static-member">+ DURACAO: 2.2 / + RAIO: 9.0</text>
+                <text x="8" y="63" font-size="12" class="mono">- _direcao: Vector2 / - _dano: 7</text>
+                <text x="8" y="96" font-size="12" class="mono">+ iniciar(orig, dir, dano, vel)</text>
+              </g>
+
+              <!-- MainMenu, TelaHistoria & TerrenoColisao (x=1175..1435, y=725..845) -->
+              <g transform="translate(1175, 725)">
+                <rect width="260" height="120" class="uml-box"/>
+                <rect width="260" height="25" class="uml-header-tint"/>
+                <line x1="0" y1="25" x2="260" y2="25" class="uml-line"/>
+                <line x1="0" y1="68" x2="260" y2="68" class="uml-line"/>
+                <text x="130" y="17" text-anchor="middle" font-size="12" font-weight="700">MainMenu / TelaHistoria / TerrenoColisao</text>
+                <text x="8" y="48" font-size="12" class="mono">+ sfx_botao / + musica_menu</text>
+                <text x="8" y="90" font-size="12" class="mono">- _on_start_button_pressed()</text>
+                <text x="8" y="108" font-size="12" class="mono"># _tile_data_runtime_update()</text>
+              </g>
+            </svg>
