@@ -84,6 +84,7 @@ Toda a documentação oficial atualizada para a entrega final está disponível 
 | **Documento de Visão** | [`documentacao/visao.md`](documentacao/visao.md) | [`visao-beaverknight.pdf`](docs/assets/documents/visao-beaverknight.pdf) |
 | **Game Design Document (GDD)** | [`documentacao/gdd.md`](documentacao/gdd.md) | [`gdd-beaverknight.pdf`](docs/assets/documents/gdd-beaverknight.pdf) |
 | **Fluxo do Jogo e Casos de Uso** | [`documentacao/fluxo-e-casos-de-uso.md`](documentacao/fluxo-e-casos-de-uso.md) | [`fluxo-e-casos-de-uso-beaverknight.pdf`](docs/assets/documents/fluxo-e-casos-de-uso-beaverknight.pdf) |
+| **Diagramas Astah UML 2.5** | [`documentacao/diagramas-uml.md`](documentacao/diagramas-uml.md) | — |
 | **Relatório de Desenvolvimento** | [`documentacao/relatorio-desenvolvimento.md`](documentacao/relatorio-desenvolvimento.md) | [`relatorio-desenvolvimento-beaverknight.pdf`](docs/assets/documents/relatorio-desenvolvimento-beaverknight.pdf) |
 
 ---
@@ -104,7 +105,8 @@ BeaverKnight/
 │   ├── assets/                      # CSS, scripts, fotos da equipe, artes e PDFs (documents/)
 │   ├── jogo/                        # Build HTML5 do jogo
 │   └── index.html                   # Página principal
-├── documentacao/                    # Documentação oficial (Visão, GDD, Fluxo/Casos de Uso, Relatório)
+├── documentacao/                    # Documentação oficial (Visão, GDD, Fluxo/Casos de Uso, Diagramas UML, Relatório)
+│   └── diagramas/                   # 5 diagramas vetoriais (.svg) no padrão Astah UML 2.5
 └── ferramentas/                     # Geradores de sprites e testes automatizados
 ```
 

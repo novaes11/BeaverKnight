@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="uml-svg" width="980" height="415" viewBox="0 0 980 415">
+  <style>
+    .uml-svg text {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      fill: #0f172a;
+    }
+    .uml-svg .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .uml-svg .muted {
+      fill: #475569;
+    }
+    .uml-svg .static-member {
+      text-decoration: underline;
+    }
+    .uml-box {
+      fill: #ffffff;
+      stroke: #0f172a;
+      stroke-width: 1.5;
+    }
+    .uml-header-tint {
+      fill: #f1f5f9;
+    }
+    .uml-pkg-body {
+      fill: #f8fafc;
+      stroke: #0f172a;
+      stroke-width: 1.5;
+    }
+    .uml-pkg-inner {
+      fill: #ffffff;
+      stroke: #0f172a;
+      stroke-width: 1.4;
+    }
+    .uml-line {
+      stroke: #0f172a;
+      stroke-width: 1.4;
+      fill: none;
+    }
+    .uml-dashed {
+      stroke: #0f172a;
+      stroke-width: 1.4;
+      stroke-dasharray: 6 4;
+      fill: none;
+    }
+    .uml-primary-line {
+      stroke: #0284c7;
+      stroke-width: 1.6;
+      fill: none;
+    }
+    .uml-primary-dashed {
+      stroke: #0284c7;
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+      fill: none;
+    }
+    .uml-label-bg {
+      fill: #ffffff;
+      opacity: 0.92;
+    }
+  </style>
+  <rect width="980" height="415" fill="#ffffff"/>
+              <g transform="translate(45, 35)">
+                <polygon points="0,16 16,0 386,0 370,16" class="uml-pkg-inner"/>
+                <polygon points="370,16 386,0 386,324 370,340" class="uml-pkg-inner"/>
+                <rect x="0" y="16" width="370" height="324" class="uml-pkg-body"/>
+                <text x="185" y="38" text-anchor="middle" font-size="12" class="muted">&lt;&lt;device&gt;&gt;</text>
+                <text x="185" y="56" text-anchor="middle" font-size="14" font-weight="700">Nuvem GitHub Pages</text>
+
+                <rect x="24" y="74" width="322" height="242" class="uml-pkg-inner"/>
+                <text x="185" y="95" text-anchor="middle" font-size="12" class="muted">&lt;&lt;executionEnvironment&gt;&gt;</text>
+                <text x="185" y="113" text-anchor="middle" font-size="13" font-weight="700">Servidor Web Estático</text>
+
+                <rect x="44" y="132" width="282" height="46" class="uml-box"/>
+                <text x="185" y="160" text-anchor="middle" font-size="12" font-weight="600" class="mono">&lt;&lt;artifact&gt;&gt; index.html + index.js</text>
+
+                <rect x="44" y="190" width="282" height="52" class="uml-box"/>
+                <text x="185" y="212" text-anchor="middle" font-size="12" font-weight="600" class="mono">&lt;&lt;artifact&gt;&gt; index.wasm</text>
+                <text x="185" y="230" text-anchor="middle" font-size="12" class="muted">Motor Godot 4.7 WebAssembly</text>
+
+                <rect x="44" y="254" width="282" height="50" class="uml-box"/>
+                <text x="185" y="275" text-anchor="middle" font-size="12" font-weight="600" class="mono">&lt;&lt;artifact&gt;&gt; index.pck</text>
+                <text x="185" y="293" text-anchor="middle" font-size="12" class="muted">Cenas, Scripts e Recursos do Jogo</text>
+              </g>
+
+              <line x1="431" y1="200" x2="555" y2="200" class="uml-primary-line"/>
+              <text x="493" y="182" text-anchor="middle" font-size="13" font-weight="700">&lt;&lt;HTTPS&gt;&gt;</text>
+              <text x="444" y="220" font-size="12" font-weight="600">1</text>
+              <text x="525" y="220" font-size="12" font-weight="600">0..*</text>
+
+              <g transform="translate(555, 35)">
+                <polygon points="0,16 16,0 386,0 370,16" class="uml-pkg-inner"/>
+                <polygon points="370,16 386,0 386,324 370,340" class="uml-pkg-inner"/>
+                <rect x="0" y="16" width="370" height="324" class="uml-pkg-body"/>
+                <text x="185" y="38" text-anchor="middle" font-size="12" class="muted">&lt;&lt;device&gt;&gt;</text>
+                <text x="185" y="56" text-anchor="middle" font-size="14" font-weight="700">Dispositivo do Jogador (PC / Notebook)</text>
+
+                <rect x="24" y="74" width="322" height="242" class="uml-pkg-inner"/>
+                <text x="185" y="95" text-anchor="middle" font-size="12" class="muted">&lt;&lt;executionEnvironment&gt;&gt;</text>
+                <text x="185" y="113" text-anchor="middle" font-size="13" font-weight="700">Navegador Web Moderno</text>
+                <text x="185" y="131" text-anchor="middle" font-size="12" class="muted">(Suporte a WebAssembly + WebGL 2)</text>
+
+                <rect x="44" y="152" width="282" height="62" class="uml-box"/>
+                <text x="185" y="177" text-anchor="middle" font-size="12" font-weight="700">Execução 100% Client-Side</text>
+                <text x="185" y="197" text-anchor="middle" font-size="12" class="muted">Roda sem instalação local nem backend</text>
+
+                <rect x="44" y="230" width="282" height="66" class="uml-box"/>
+                <text x="185" y="254" text-anchor="middle" font-size="12" font-weight="600" class="mono">&lt;&lt;artifact&gt;&gt; user://recorde.cfg</text>
+                <text x="185" y="275" text-anchor="middle" font-size="12" class="muted">Melhor tempo salvo via IndexedDB</text>
+              </g>
+            </svg>

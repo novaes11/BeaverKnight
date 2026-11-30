@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="uml-svg" width="1180" height="710" viewBox="0 0 1180 710">
+  <style>
+    .uml-svg text {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      fill: #0f172a;
+    }
+    .uml-svg .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .uml-svg .muted {
+      fill: #475569;
+    }
+    .uml-svg .static-member {
+      text-decoration: underline;
+    }
+    .uml-box {
+      fill: #ffffff;
+      stroke: #0f172a;
+      stroke-width: 1.5;
+    }
+    .uml-header-tint {
+      fill: #f1f5f9;
+    }
+    .uml-pkg-body {
+      fill: #f8fafc;
+      stroke: #0f172a;
+      stroke-width: 1.5;
+    }
+    .uml-pkg-inner {
+      fill: #ffffff;
+      stroke: #0f172a;
+      stroke-width: 1.4;
+    }
+    .uml-line {
+      stroke: #0f172a;
+      stroke-width: 1.4;
+      fill: none;
+    }
+    .uml-dashed {
+      stroke: #0f172a;
+      stroke-width: 1.4;
+      stroke-dasharray: 6 4;
+      fill: none;
+    }
+    .uml-primary-line {
+      stroke: #0284c7;
+      stroke-width: 1.6;
+      fill: none;
+    }
+    .uml-primary-dashed {
+      stroke: #0284c7;
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+      fill: none;
+    }
+    .uml-label-bg {
+      fill: #ffffff;
+      opacity: 0.92;
+    }
+  </style>
+  <rect width="1180" height="710" fill="#ffffff"/>
+              <defs>
+                <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                </marker>
+                <marker id="open-arrow-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0284c7" stroke-width="1.6"/>
+                </marker>
+              </defs>
+
+              <rect x="180" y="18" width="800" height="675" class="uml-pkg-body" rx="2"/>
+              <text x="580" y="44" text-anchor="middle" font-size="14" font-weight="700" class="mono">Sistema_BeaverKnight</text>
+              <line x1="180" y1="56" x2="980" y2="56" stroke="#cbd5e1" stroke-width="1"/>
+
+              <!-- Jogador -->
+              <g transform="translate(72, 315)">
+                <circle cx="0" cy="0" r="14" class="uml-box"/>
+                <line x1="0" y1="14" x2="0" y2="52" class="uml-line"/>
+                <line x1="-22" y1="26" x2="22" y2="26" class="uml-line"/>
+                <line x1="0" y1="52" x2="-18" y2="82" class="uml-line"/>
+                <line x1="0" y1="52" x2="18" y2="82" class="uml-line"/>
+                <text x="0" y="104" text-anchor="middle" font-size="13" font-weight="700" class="mono">Jogador</text>
+              </g>
+
+              <!-- Temporizador_de_Spawn -->
+              <g transform="translate(1085, 165)">
+                <circle cx="0" cy="0" r="13" class="uml-box"/>
+                <line x1="0" y1="13" x2="0" y2="48" class="uml-line"/>
+                <line x1="-20" y1="24" x2="20" y2="24" class="uml-line"/>
+                <line x1="0" y1="48" x2="-16" y2="76" class="uml-line"/>
+                <line x1="0" y1="48" x2="16" y2="76" class="uml-line"/>
+                <text x="0" y="96" text-anchor="middle" font-size="12" class="muted">&lt;&lt;timer&gt;&gt;</text>
+                <text x="0" y="112" text-anchor="middle" font-size="12" font-weight="700" class="mono">Temporizador_</text>
+                <text x="0" y="126" text-anchor="middle" font-size="12" font-weight="700" class="mono">de_Spawn</text>
+              </g>
+
+              <!-- Armazenamento_Local -->
+              <g transform="translate(1085, 520)">
+                <circle cx="0" cy="0" r="13" class="uml-box"/>
+                <line x1="0" y1="13" x2="0" y2="48" class="uml-line"/>
+                <line x1="-20" y1="24" x2="20" y2="24" class="uml-line"/>
+                <line x1="0" y1="48" x2="-16" y2="76" class="uml-line"/>
+                <line x1="0" y1="48" x2="16" y2="76" class="uml-line"/>
+                <text x="0" y="96" text-anchor="middle" font-size="12" class="muted">&lt;&lt;system&gt;&gt;</text>
+                <text x="0" y="112" text-anchor="middle" font-size="12" font-weight="700" class="mono">Armazenamento_</text>
+                <text x="0" y="126" text-anchor="middle" font-size="12" font-weight="700" class="mono">Local</text>
+              </g>
+
+              <!-- Coluna Esquerda -->
+              <g>
+                <ellipse cx="360" cy="92" rx="145" ry="22" class="uml-box"/>
+                <text x="360" y="96" text-anchor="middle" font-size="12" font-weight="600" class="mono">UC01_Iniciar_Partida</text>
+
+                <ellipse cx="360" cy="148" rx="145" ry="22" class="uml-box"/>
+                <text x="360" y="152" text-anchor="middle" font-size="12" font-weight="600" class="mono">UC03_Consultar_Como_Jogar</text>
+
+                <ellipse cx="360" cy="204" rx="145" ry="22" class="uml-box"/>
+                <text x="360" y="208" text-anchor="middle" font-size="12" font-weight="600" class="mono">UC04_Encerrar_Jogo</text>
+
+                <ellipse cx="360" cy="272" rx="158" ry="23" class="uml-box"/>
+                <text x="360" y="276" text-anchor="middle" font-size="12" font-weight="600" class="mono">UC05_Movimentar_Cavaleiro_Castor</text>
+
+                <ellipse cx="360" cy="365" rx="145" ry="24" class="uml-box"/>
+                <text x="360" y="369" text-anchor="middle" font-size="12" font-weight="600" class="mono">UC07_Atacar_com_Espada</text>
+
+                <ellipse cx="360" cy="458" rx="162" ry="23" class="uml-box"/>
+                <text x="360" y="462" text-anchor="middle" font-size="12" font-weight="600" class="mono">UC10_Atravessar_Passagem_Caverna</text>
+
+                <ellipse cx="360" cy="532" rx="158" ry="23" class="uml-box"/>
+                <text x="360" y="536" text-anchor="middle" font-size="12" font-weight="600" class="mono">UC12_Enfrentar_Boss_de_Petroleo</text>
+
+                <ellipse cx="360" cy="632" rx="140" ry="23" class="uml-box"/>
+                <text x="360" y="636" text-anchor="middle" font-size="12" font-weight="600" class="mono">UC15_Pausar_Jogo</text>
+              </g>
+
+              <!-- Coluna Direita -->
+              <g>
+                <ellipse cx="785" cy="92" rx="168" ry="22" class="uml-box"/>
+                <text x="785" y="96" text-anchor="middle" font-size="12" class="mono">UC02_Exibir_Resumo_da_Missao</text>
+
+                <ellipse cx="785" cy="152" rx="172" ry="22" class="uml-box"/>
+                <text x="785" y="156" text-anchor="middle" font-size="12" class="mono">UC18_Gerar_Inimigos_na_Zona_Ativa</text>
+
+                <ellipse cx="785" cy="212" rx="168" ry="22" class="uml-box"/>
+                <text x="785" y="216" text-anchor="middle" font-size="12" class="mono">UC19_Controle_de_Inimigos</text>
+
+                <ellipse cx="785" cy="272" rx="175" ry="22" class="uml-box"/>
+                <text x="785" y="276" text-anchor="middle" font-size="12" class="mono">UC06_Validar_Caminhabilidade_Terreno</text>
+
+                <ellipse cx="785" cy="336" rx="168" ry="22" class="uml-box"/>
+                <text x="785" y="340" text-anchor="middle" font-size="12" class="mono">UC08_Aplicar_Dano_em_Inimigo</text>
+
+                <ellipse cx="785" cy="396" rx="175" ry="22" class="uml-box"/>
+                <text x="785" y="400" text-anchor="middle" font-size="12" class="mono">UC09_Aplicar_Knockback_em_Inimigo</text>
+
+                <ellipse cx="785" cy="458" rx="165" ry="22" class="uml-box"/>
+                <text x="785" y="462" text-anchor="middle" font-size="12" class="mono">UC11_Exibir_Aviso_de_Bloqueio</text>
+
+                <ellipse cx="785" cy="522" rx="158" ry="22" class="uml-box"/>
+                <text x="785" y="526" text-anchor="middle" font-size="12" class="mono">UC13_Encerrar_Partida</text>
+
+                <ellipse cx="785" cy="582" rx="165" ry="22" class="uml-box"/>
+                <text x="785" y="586" text-anchor="middle" font-size="12" class="mono">UC14_Atualizar_Melhor_Tempo</text>
+
+                <ellipse cx="785" cy="634" rx="155" ry="19" class="uml-box"/>
+                <text x="785" y="638" text-anchor="middle" font-size="12" class="mono">UC16_Reiniciar_Partida</text>
+
+                <ellipse cx="785" cy="674" rx="165" ry="19" class="uml-box"/>
+                <text x="785" y="678" text-anchor="middle" font-size="12" class="mono">UC17_Retornar_ao_Menu_Principal</text>
+              </g>
+
+              <line x1="100" y1="325" x2="215" y2="92" class="uml-line"/>
+              <line x1="100" y1="330" x2="215" y2="148" class="uml-line"/>
+              <line x1="100" y1="335" x2="215" y2="204" class="uml-line"/>
+              <line x1="100" y1="340" x2="202" y2="272" class="uml-line"/>
+              <line x1="100" y1="346" x2="215" y2="365" class="uml-line"/>
+              <line x1="100" y1="353" x2="198" y2="458" class="uml-line"/>
+              <line x1="100" y1="360" x2="202" y2="532" class="uml-line"/>
+              <line x1="100" y1="368" x2="220" y2="632" class="uml-line"/>
+
+              <line x1="957" y1="152" x2="1062" y2="188" class="uml-line"/>
+              <line x1="950" y1="582" x2="1062" y2="545" class="uml-line"/>
+
+              <line x1="505" y1="92" x2="615" y2="92" class="uml-dashed" marker-end="url(#open-arrow)"/>
+              <text x="560" y="85" text-anchor="middle" font-size="12">&lt;&lt;include&gt;&gt;</text>
+
+              <line x1="785" y1="174" x2="785" y2="189" class="uml-dashed" marker-end="url(#open-arrow)"/>
+              <text x="835" y="186" text-anchor="middle" font-size="12">&lt;&lt;include&gt;&gt;</text>
+
+              <line x1="518" y1="272" x2="608" y2="272" class="uml-dashed" marker-end="url(#open-arrow)"/>
+              <text x="563" y="265" text-anchor="middle" font-size="12">&lt;&lt;include&gt;&gt;</text>
+
+              <line x1="785" y1="544" x2="785" y2="558" class="uml-dashed" marker-end="url(#open-arrow)"/>
+              <text x="835" y="555" text-anchor="middle" font-size="12">&lt;&lt;include&gt;&gt;</text>
+
+              <line x1="617" y1="336" x2="505" y2="358" class="uml-primary-dashed" marker-end="url(#open-arrow-primary)"/>
+              <text x="562" y="340" text-anchor="middle" font-size="12">&lt;&lt;extend&gt;&gt;</text>
+
+              <line x1="610" y1="396" x2="505" y2="372" class="uml-primary-dashed" marker-end="url(#open-arrow-primary)"/>
+              <text x="562" y="398" text-anchor="middle" font-size="12">&lt;&lt;extend&gt;&gt;</text>
+
+              <line x1="620" y1="458" x2="524" y2="458" class="uml-primary-dashed" marker-end="url(#open-arrow-primary)"/>
+              <text x="572" y="451" text-anchor="middle" font-size="12">&lt;&lt;extend&gt;&gt;</text>
+
+              <line x1="627" y1="522" x2="520" y2="530" class="uml-primary-dashed" marker-end="url(#open-arrow-primary)"/>
+              <text x="573" y="518" text-anchor="middle" font-size="12">&lt;&lt;extend&gt;&gt;</text>
+
+              <line x1="630" y1="634" x2="502" y2="630" class="uml-primary-dashed" marker-end="url(#open-arrow-primary)"/>
+              <text x="568" y="625" text-anchor="middle" font-size="12">&lt;&lt;extend&gt;&gt;</text>
+
+              <line x1="620" y1="674" x2="495" y2="640" class="uml-primary-dashed" marker-end="url(#open-arrow-primary)"/>
+              <text x="562" y="670" text-anchor="middle" font-size="12">&lt;&lt;extend&gt;&gt;</text>
+            </svg>

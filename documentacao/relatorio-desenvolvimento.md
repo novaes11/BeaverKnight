@@ -44,9 +44,21 @@ BeaverKnight/
 │   ├── Sounds/                           # Trilhas, efeitos 8-bit e Bus_DeControle.tres
 │   └── Sprites/                          # beaver_knight/beaver_knight_sheet.png e boss/boss_petroleo_sheet.png
 ├── docs/                                 # Landing Page (index.html, CSS, JS, mídias, PDFs) e build Web (docs/jogo/)
-├── documentacao/                         # Documentação oficial do projeto em Markdown
+├── documentacao/                         # Documentação oficial em Markdown e diagramas Astah UML 2.5 (diagramas/)
 └── ferramentas/                          # Geradores de sprites (Node.js) e testes automatizados headless (GDScript)
 ```
+
+#### Diagrama de Pacotes (Astah UML 2.5)
+
+A arquitetura de pacotes reflete a separação física do diretório `beaver-knight-app/` em camadas de apresentação (`UI`), entidades de jogo (`Character::Player` e `Character::Enemy`), regras globais de mundo e estado (`World`), cenas declarativas (`Scene`) e ativos multimídia (`Assets, Sprites, Sounds`), além de `ferramentas` e `docs`.
+
+![Diagrama de Pacotes — Arquitetura Modular](diagramas/02-diagrama-pacotes.svg)
+
+#### Diagrama de Classes (Astah UML 2.5 — Roteamento Ortogonal Limpo)
+
+O diagrama de classes modela as 20 estruturas em GDScript que compõem o BeaverKnight organizadas em quatro colunas funcionais com roteamento ortogonal limpo, evidenciando composições na árvore de cena, agregação de inimigos vivos por zona, associações direcionadas e dependências de instanciação.
+
+![Diagrama de Classes — Corredores Ortogonais Limpos](diagramas/03-diagrama-classes.svg)
 
 ### 4.2 Mundo, colisões e passagem da caverna
 
@@ -86,7 +98,11 @@ O repositório conta com três suítes de teste executáveis via linha de comand
 
 Duas medições complementares também validaram os ajustes finais: a oscilação da câmera ao andar no modo `canvas_items` caiu de 119 quadros com tremor (em 120 avaliados) para `0` quadros após o alinhamento em `player.gd`, e os picos de áudio na Web ficaram em `-14 dB` na música do menu, `-20 dB` no combate e `-3,5 dB` na espada, sem saturação.
 
-## 6. Entregáveis publicados
+## 6. Entregáveis publicados e implantação
+
+O diagrama de implantação retrata a infraestrutura em nuvem onde o BeaverKnight está publicado (GitHub Pages servindo `index.html`, `index.js`, `index.wasm` e `index.pck` via HTTPS) e o requisito do lado do jogador: um computador com Navegador Web compatível com WebAssembly e WebGL 2, salvando o recorde localmente em `user://recorde.cfg` via IndexedDB.
+
+![Diagrama de Implantação — Nuvem GitHub Pages + Dispositivo do Jogador](diagramas/05-diagrama-implantacao.svg)
 
 | Entrega | Localização |
 | :--- | :--- |
@@ -94,6 +110,7 @@ Duas medições complementares também validaram os ajustes finais: a oscilaçã
 | Landing Page oficial (GitHub Pages) | https://novaes11.github.io/BeaverKnight/ |
 | Versão jogável no navegador (HTML5/Web) | https://novaes11.github.io/BeaverKnight/jogo/index.html |
 | Documentação oficial em Markdown | [`documentacao/`](README.md) |
+| Diagramas Astah UML 2.5 (5 diagramas) | [`documentacao/diagramas-uml.md`](diagramas-uml.md) |
 | Documentos em PDF para download | [`docs/assets/documents/`](../docs/assets/documents/) |
 
 ## 7. Considerações finais
