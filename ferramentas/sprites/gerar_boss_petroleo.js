@@ -372,7 +372,7 @@ function salvarFolha(arquivo, linhas) {
 }
 
 if (process.argv.includes('--prototipo')) {
-  salvarPNG(path.join(RAIZ, 'contexto/implementacoes/imagens/boss_petroleo_prototipo.png'), desenharParado());
+  salvarPNG(path.join(RAIZ, 'ferramentas/sprites/previas/boss_petroleo_prototipo.png'), desenharParado());
 } else {
   salvarFolha(path.join(RAIZ, 'beaver-knight-app/Sprites/boss/boss_petroleo_sheet.png'), montarFolha());
 }

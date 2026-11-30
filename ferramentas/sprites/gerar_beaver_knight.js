@@ -530,8 +530,8 @@ if (argQuadros) {
   salvarPrevia(path.resolve(saida), argQuadros.slice(10).split(','), 6);
 } else if (prototipo) {
   const nomes = ['idle_down_0', 'idle_up_0', 'idle_right_0'];
-  salvarPrevia(path.join(RAIZ, 'contexto/implementacoes/imagens/beaver_knight_prototipo_6x.png'), nomes, 6);
-  salvarPrevia(path.join(RAIZ, 'contexto/implementacoes/imagens/beaver_knight_prototipo_2x.png'), nomes, 2);
+  salvarPrevia(path.join(RAIZ, 'ferramentas/sprites/previas/beaver_knight_prototipo_6x.png'), nomes, 6);
+  salvarPrevia(path.join(RAIZ, 'ferramentas/sprites/previas/beaver_knight_prototipo_2x.png'), nomes, 2);
 } else {
   const cache = {};
   const quadroDe = (l, c) => {
@@ -551,7 +551,7 @@ if (argQuadros) {
   // Prévia da folha inteira ampliada 4x (xadrez, grade vermelha entre quadros)
   const escala = 4;
   salvarPNG(
-    path.join(RAIZ, 'contexto/implementacoes/imagens/beaver_knight_sheet_previa_4x.png'),
+    path.join(RAIZ, 'ferramentas/sprites/previas/beaver_knight_sheet_previa_4x.png'),
     COLUNAS * QUADRO * escala, LINHAS * QUADRO * escala,
     (x, y) => {
       if (x % (QUADRO * escala) === 0 || y % (QUADRO * escala) === 0) return [200, 40, 40, 255];
